@@ -12,7 +12,7 @@ const Footer: React.FC = () => {
               <div className="w-8 h-8 bg-primary rounded flex items-center justify-center text-white">
                 <span className="material-symbols-outlined text-sm font-bold">diamond</span>
               </div>
-              <span className="text-lg font-bold tracking-tight">ICE HUB</span>
+              <span className="text-lg font-bold tracking-tight">Arsène Djivoedo</span>
             </div>
             <p className="text-slate-500 text-sm leading-relaxed mb-6">
               Excellence technique et vision artistique au service de vos projets digitaux les plus ambitieux.

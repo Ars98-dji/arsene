@@ -37,14 +37,20 @@ const ProjectPage: React.FC = () => {
             </div>
           </div>
           <div className="flex gap-4">
-            <a 
-              href={project.url} 
-              target="_blank" 
-              rel="noreferrer"
-              className="flex-1 lg:flex-none text-center px-10 py-5 bg-primary text-white font-bold rounded-2xl shadow-xl shadow-primary/25 hover:scale-105 transition-transform flex items-center justify-center gap-2"
-            >
-              VISITER LE SITE <span className="material-symbols-outlined text-sm">open_in_new</span>
-            </a>
+            {project.url ? (
+              <a 
+                href={project.url} 
+                target="_blank" 
+                rel="noreferrer"
+                className="flex-1 lg:flex-none text-center px-10 py-5 bg-primary text-white font-bold rounded-2xl shadow-xl shadow-primary/25 hover:scale-105 transition-transform flex items-center justify-center gap-2"
+              >
+                VISITER LE SITE <span className="material-symbols-outlined text-sm">open_in_new</span>
+              </a>
+            ) : (
+              <span className="flex-1 lg:flex-none text-center px-10 py-5 border border-slate-300 dark:border-slate-800 font-bold rounded-2xl text-slate-500 flex items-center justify-center gap-2">
+                BIENTÔT EN LIGNE
+              </span>
+            )}
             {project.designUrl && (
               <a 
                 href={project.designUrl} 

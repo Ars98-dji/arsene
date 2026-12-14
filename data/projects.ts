@@ -37,20 +37,19 @@ export const projects: Project[] = [
    
   },
   {
-    id: 'ice-hub-experience',
-    title: 'ICE HUB Experience',
-    category: 'Content Management',
-    year: '2023',
-    description: 'Ecosystème numérique puissant pour la gestion et diffusion de contenus créatifs.',
-    longDescription: 'ICE HUB est une plateforme polyvalente permettant aux créateurs de gérer leurs portfolios média. Qu\'il s\'agisse de photographie, de musique ou d\'eBooks, l\'outil propose des tableaux de bord analytiques et une interface de personnalisation complète pour chaque utilisateur.',
-    tags: ['React', 'Node.js', 'Cloudinary', 'Tailwind'],
-    thumbnail: 'https://raw.githubusercontent.com/Ars98-dji/site-images/main/images/photo-4.jpg',
+    id: 'tatlight',
+    title: 'TatLight',
+    category: 'Marketplace de contenus digitaux',
+    year: '2026',
+    description: 'Plateforme de vente d\'ebooks, templates et formations, avec paiement Mobile Money et programme de fidélité.',
+    longDescription: 'TatLight permet à des créateurs de vendre leurs contenus numériques (ebooks, templates, formations) et à leurs clients de les acheter en quelques clics. Le backend Django gère les comptes avec vérification d\'e-mail, le catalogue, les commandes, les codes promo, les avis et un programme de points de fidélité. Le paiement passe par FedaPay (MTN MoMo, Moov Money, carte bancaire), avec confirmation automatique de la commande au retour du paiement. Un espace client et un back-office d\'administration complètent la plateforme.',
+    tags: ['React', 'TypeScript', 'Django REST', 'FedaPay', 'Mobile Money'],
+    thumbnail: 'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1200&q=80',
     screenshots: [
-      'https://raw.githubusercontent.com/Ars98-dji/site-images/main/images/photo-4.jpg',
-      'https://raw.githubusercontent.com/Ars98-dji/site-images/main/images/photo-5.jpg',
-      'https://raw.githubusercontent.com/Ars98-dji/site-images/main/images/photo-6.jpg'
+      'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80'
     ],
-    url: 'https://excellence-1h1e.vercel.app/',
-   
+    url: '',
   }
 ];

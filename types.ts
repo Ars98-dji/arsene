@@ -9,7 +9,7 @@ export interface Project {
   tags: string[];
   thumbnail: string;
   screenshots: string[];
-  url: string;
+  url?: string; // empty while the project is not online yet
   designUrl?: string;
 }
 

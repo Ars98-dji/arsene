@@ -7,6 +7,7 @@ export type L<T = string> = { fr: T; en: T };
 const STORAGE_KEY = 'lang';
 
 function initialLang(): Lang {
+  if (typeof window === 'undefined') return 'fr';
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved === 'fr' || saved === 'en') return saved;
   return navigator.language.toLowerCase().startsWith('en') ? 'en' : 'fr';
@@ -15,8 +16,8 @@ function initialLang(): Lang {
 type Ctx = { lang: Lang; setLang: (lang: Lang) => void; t: <T>(value: L<T>) => T };
 const LangContext = createContext<Ctx | null>(null);
 
-export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(initialLang);
+export function LangProvider({ children, initial }: { children: ReactNode; initial?: Lang }) {
+  const [lang, setLangState] = useState<Lang>(() => initial ?? initialLang());
 
   const setLang = useCallback((next: Lang) => {
     localStorage.setItem(STORAGE_KEY, next);

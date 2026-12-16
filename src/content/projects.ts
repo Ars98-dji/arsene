@@ -28,14 +28,14 @@ export const projects: Project[] = [
     name: "L'Excellence",
     kind: { fr: 'Restaurant · réservation, commande, livraison', en: 'Restaurant · booking, ordering, delivery' },
     summary: {
-      fr: 'Le site complet d’un restaurant de Cotonou : réservation de table avec acompte, commande en livraison ou à emporter avec suivi, paiement Mobile Money, PayPal ou espèces, et un back-office pour l’équipe en service.',
-      en: 'A complete website for a restaurant in Cotonou: table booking with a deposit, delivery and pickup ordering with live tracking, Mobile Money, PayPal or cash payments, and a back office the team uses during service.',
+      fr: 'Le site complet d’un restaurant de Cotonou : réservation de table avec acompte, commande en livraison ou à emporter avec suivi, paiement Mobile Money, PayPal ou espèces, un assistant IA qui répond aux clients, et un back-office pour l’équipe en service.',
+      en: 'A complete website for a restaurant in Cotonou: table booking with a deposit, delivery and pickup ordering with live tracking, Mobile Money, PayPal or cash payments, an AI assistant that answers guests, and a back office the team uses during service.',
     },
     context: {
       fr: 'Projet de démonstration : le restaurant, les plats et les commandes sont fictifs.',
       en: 'Demonstration project: the restaurant, dishes and orders are fictional.',
     },
-    stack: ['Laravel 12', 'React', 'TypeScript', 'Tailwind CSS', 'FedaPay', 'PayPal'],
+    stack: ['Laravel 12', 'React', 'TypeScript', 'Tailwind CSS', 'FedaPay', 'PayPal', 'Gemini (IA)'],
     liveUrl: 'http://excellence.lovestoblog.com',
     codeUrl: 'https://github.com/Ars98-dji/Excellence',
     demoLogin: {
@@ -45,8 +45,8 @@ export const projects: Project[] = [
     },
     cover: { src: '/projects/excellence-home.webp', alt: { fr: 'Page d’accueil du restaurant L’Excellence', en: 'L’Excellence restaurant home page' } },
     highlights: {
-      fr: ['Réservation avec places disponibles en direct', 'Paiement MTN MoMo, Moov Money, carte et PayPal', 'Tableau cuisine actualisé toutes les 15 s'],
-      en: ['Booking with live seat availability', 'MTN MoMo, Moov Money, card and PayPal payments', 'Kitchen board refreshed every 15 s'],
+      fr: ['Réservation avec places disponibles en direct', 'Paiement MTN MoMo, Moov Money, carte et PayPal', 'Assistant IA qui connaît la carte et les horaires'],
+      en: ['Booking with live seat availability', 'MTN MoMo, Moov Money, card and PayPal payments', 'AI assistant that knows the menu and hours'],
     },
     need: {
       fr: 'Un restaurant qui prend ses réservations par téléphone et ses commandes sur WhatsApp perd des clients aux heures de pointe, et subit les tables réservées puis jamais honorées. Il lui faut un site où le client réserve ou commande seul, paie en ligne avec les moyens de paiement d’ici, et où l’équipe voit tout arriver au même endroit.',
@@ -62,6 +62,7 @@ export const projects: Project[] = [
             'Réservation par créneau de 30 minutes, acompte par personne, ajout au calendrier',
             'Paiement par FedaPay (MTN MoMo, Moov Money, carte) ou PayPal, et nouvel essai après un paiement refusé',
             'Page de suivi de commande qui se met à jour toute seule',
+            'Assistant IA en français et en anglais : plats végétariens, horaires, zones de livraison, tables libres ce soir, avec des liens vers la carte ou la réservation',
           ],
           en: [
             'Bilingual menu with labels (vegetarian, spicy…), sold-out and dine-in-only dishes',
@@ -69,6 +70,7 @@ export const projects: Project[] = [
             'Booking by 30-minute slot, deposit per guest, add to calendar',
             'Payment through FedaPay (MTN MoMo, Moov Money, card) or PayPal, with retry after a declined payment',
             'Order tracking page that updates itself',
+            'AI assistant in French and English: vegetarian dishes, opening hours, delivery areas, free tables tonight, with links to the menu or booking page',
           ],
         },
       },
@@ -97,17 +99,19 @@ export const projects: Project[] = [
         'Les prix ne sont jamais repris du navigateur : chaque commande est recalculée sur le serveur à partir de la carte.',
         'Le statut d’un paiement est toujours vérifié auprès de FedaPay ou PayPal, jamais déduit de l’adresse de retour. La validation ne peut pas être appliquée deux fois.',
         'Pas de surréservation : les places sont calculées sur l’occupation maximale pendant les 2 heures de la table, et les réservations non payées libèrent leurs places au bout de 30 minutes.',
+        'L’assistant IA ne répond qu’à partir des vraies données du restaurant (carte, horaires, zones, places libres), relues à chaque question. La clé reste sur le serveur, et des limites par visiteur et par jour protègent le quota gratuit.',
         'Sans clés de paiement, un paiement simulé clairement signalé remplace la page du prestataire : toute la démo se teste sans risque. Ajouter les clés suffit pour passer en réel.',
       ],
       en: [
         'Prices are never taken from the browser: every order is priced again on the server from the menu.',
         'Payment status is always confirmed with FedaPay or PayPal, never inferred from the return URL. Settling an order cannot happen twice.',
         'No double booking: seats are computed from peak occupancy over the table’s 2 hours, and unpaid bookings release their seats after 30 minutes.',
+        'The AI assistant only answers from the restaurant’s real data (menu, hours, delivery areas, free tables), read again for every question. The key stays on the server, and per-visitor and daily limits protect the free quota.',
         'Without payment keys, a clearly labelled simulated checkout replaces the provider’s page, so the whole demo can be tried safely. Adding keys is enough to go live.',
       ],
     },
     figures: [
-      { value: '29', label: { fr: 'tests automatisés', en: 'automated tests' } },
+      { value: '38', label: { fr: 'tests automatisés', en: 'automated tests' } },
       { value: '3', label: { fr: 'moyens de paiement', en: 'payment methods' } },
       { value: 'FR / EN', label: { fr: 'site et back-office', en: 'site and back office' } },
     ],
@@ -202,7 +206,7 @@ export const projects: Project[] = [
       ],
     },
     figures: [
-      { value: '21', label: { fr: 'tests automatisés', en: 'automated tests' } },
+      { value: '24', label: { fr: 'tests automatisés', en: 'automated tests' } },
       { value: '3D', label: { fr: 'visite de chaque pièce', en: 'tour of every room' } },
       { value: 'FR / EN', label: { fr: 'jusqu’aux quittances PDF', en: 'down to PDF receipts' } },
     ],

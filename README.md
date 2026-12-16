@@ -4,7 +4,7 @@ Portfolio bilingue (français / anglais) de développeur web full-stack, avec tr
 de plateformes en ligne : [L'Excellence](http://excellence.lovestoblog.com),
 [Luxe Agency](http://luxe-agency.kesug.com) et [TatLight](https://tatlight.pythonanywhere.com).
 
-En ligne : https://arsenedjivoedo.vercel.app
+En ligne : https://arsene-djivoedo.vercel.app
 
 ## Stack
 

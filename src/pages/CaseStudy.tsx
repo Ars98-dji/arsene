@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useLang, useTitle } from '../i18n';
 import { findProject, projects } from '../content/projects';
@@ -104,7 +104,7 @@ function CaseStudyView({ slug }: { slug: string }) {
               </div>
             ))}
           </dl>
-          <DemoAccess slug={project.slug} />
+          <TryIt slug={project.slug} />
         </aside>
       </div>
 
@@ -172,38 +172,22 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function DemoAccess({ slug }: { slug: string }) {
+function TryIt({ slug }: { slug: string }) {
   const { t } = useLang();
-  const { demoLogin, liveUrl } = findProject(slug)!;
-  const [copied, setCopied] = useState<string | null>(null);
-
-  const copy = async (value: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(value);
-      setTimeout(() => setCopied(null), 1500);
-    } catch {
-      /* clipboard unavailable: the value stays visible and selectable */
-    }
-  };
+  const { name, liveUrl } = findProject(slug)!;
 
   return (
     <div className="rounded-lg border border-line bg-paper-2/60 p-5">
-      <p className="eyebrow">{t(caseStudy.demoAccess)}</p>
-      <ul className="mt-4 space-y-3 font-mono text-[13px]">
-        {[demoLogin.email, demoLogin.password].map((value) => (
-          <li key={value} className="flex items-center justify-between gap-3">
-            <span className="min-w-0 truncate select-all">{value}</span>
-            <button type="button" onClick={() => copy(value)} className="shrink-0 text-xs text-accent hover:text-accent-ink">
-              {copied === value ? t(caseStudy.copied) : t(caseStudy.copy)}
-            </button>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-4 text-sm text-muted">{t(demoLogin.note)}</p>
-      <a href={liveUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-accent">
-        {t(caseStudy.liveDemo)} <ArrowUpRight />
-      </a>
+      <p className="eyebrow">{t(caseStudy.visit)}</p>
+      <p className="mt-3 text-sm leading-relaxed text-ink-2">{t(caseStudy.visitText)}</p>
+      <div className="mt-5 flex flex-wrap gap-2">
+        <a href={liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-accent">
+          {t(caseStudy.liveDemo)} <ArrowUpRight />
+        </a>
+        <a href={whatsappLink(t(caseStudy.askDemoMessage) + name + '.')} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full border border-line px-4 py-2 text-sm font-medium text-ink hover:border-accent hover:text-accent">
+          {t(caseStudy.askDemo)}
+        </a>
+      </div>
     </div>
   );
 }

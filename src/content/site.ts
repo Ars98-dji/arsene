@@ -47,11 +47,11 @@ export const work = {
   eyebrow: { fr: 'Réalisations', en: 'Work' },
   title: { fr: 'Trois plateformes complètes, en ligne et testables.', en: 'Three complete platforms, live and ready to try.' },
   text: {
-    fr: 'Chacune a son site public, son espace d’administration et un compte de démonstration. Ouvrez-les, cliquez partout : les données reviennent à zéro chaque jour.',
-    en: 'Each one has its public site, its admin area and a demo account. Open them and click around: the data resets every day.',
+    fr: 'Chacune a son site public, ouvert à tous, et un espace d’administration privé et sécurisé. Les écrans du back-office sont présentés dans chaque étude de cas.',
+    en: 'Each one has a public site anyone can open, and a private, secured admin area. The back-office screens are shown in each case study.',
   },
   caseStudy: { fr: 'Lire l’étude de cas', en: 'Read the case study' },
-  liveDemo: { fr: 'Voir la démo', en: 'Open the demo' },
+  liveDemo: { fr: 'Voir le site', en: 'Open the site' },
 };
 
 export const services = {
@@ -185,11 +185,15 @@ export const caseStudy = {
     year: { fr: 'Année', en: 'Year' },
     links: { fr: 'Liens', en: 'Links' },
   },
-  liveDemo: { fr: 'Ouvrir la démo', en: 'Open the demo' },
+  liveDemo: { fr: 'Ouvrir le site', en: 'Open the site' },
   code: { fr: 'Voir le code', en: 'View the code' },
-  demoAccess: { fr: 'Accès démo', en: 'Demo access' },
-  copy: { fr: 'Copier', en: 'Copy' },
-  copied: { fr: 'Copié', en: 'Copied' },
+  visit: { fr: 'Essayer', en: 'Try it' },
+  visitText: {
+    fr: 'Le site public est ouvert : parcourez-le comme un client. Le back-office est privé et sécurisé ; ses écrans sont plus bas, et je vous le montre en direct sur demande.',
+    en: 'The public site is open: browse it as a customer would. The back office is private and secured; its screens are below, and I can show it to you live on request.',
+  },
+  askDemo: { fr: 'Demander une présentation', en: 'Ask for a walkthrough' },
+  askDemoMessage: { fr: 'Bonjour Arsène, j’aimerais une présentation du back-office de ', en: 'Hello Arsène, I would like a walkthrough of the back office of ' },
   need: { fr: 'Le besoin', en: 'The need' },
   built: { fr: 'Ce que j’ai construit', en: 'What I built' },
   decisions: { fr: 'Choix techniques', en: 'Technical choices' },

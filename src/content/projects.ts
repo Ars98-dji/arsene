@@ -12,7 +12,6 @@ export type Project = {
   stack: string[];
   liveUrl: string;
   codeUrl: string;
-  demoLogin: { email: string; password: string; note: L };
   cover: Shot;
   highlights: L<string[]>;
   need: L;
@@ -38,11 +37,6 @@ export const projects: Project[] = [
     stack: ['Laravel 12', 'React', 'TypeScript', 'Tailwind CSS', 'FedaPay', 'PayPal', 'Gemini (IA)'],
     liveUrl: 'http://excellence.lovestoblog.com',
     codeUrl: 'https://github.com/Ars98-dji/Excellence',
-    demoLogin: {
-      email: 'demo@lexcellence-restaurant.com',
-      password: 'demo2026',
-      note: { fr: 'Back-office du gérant. Les données reviennent à zéro chaque jour.', en: 'Manager back office. Data resets every day.' },
-    },
     cover: { src: '/projects/excellence-home.webp', alt: { fr: 'Page d’accueil du restaurant L’Excellence', en: 'L’Excellence restaurant home page' } },
     highlights: {
       fr: ['Réservation avec places disponibles en direct', 'Paiement MTN MoMo, Moov Money, carte et PayPal', 'Assistant IA qui connaît la carte et les horaires'],
@@ -137,11 +131,6 @@ export const projects: Project[] = [
     stack: ['Laravel 12', 'React', 'TypeScript', 'Three.js', 'Leaflet', 'Tailwind CSS'],
     liveUrl: 'http://luxe-agency.kesug.com',
     codeUrl: 'https://github.com/Ars98-dji/Luxe-Agency',
-    demoLogin: {
-      email: 'demo@luxe-agency.com',
-      password: 'demo2026',
-      note: { fr: 'Espace propriétaire. Les données reviennent à zéro chaque jour.', en: 'Landlord back office. Data resets every day.' },
-    },
     cover: { src: '/projects/luxe-home.webp', alt: { fr: 'Page d’accueil de Luxe Agency', en: 'Luxe Agency home page' } },
     highlights: {
       fr: ['Visite 3D générée à partir des vraies dimensions', 'Loyers, impayés et quittances PDF automatiques', 'Recherche avec carte et filtres partageables'],
@@ -232,11 +221,6 @@ export const projects: Project[] = [
     stack: ['Django', 'Django REST', 'React', 'TypeScript', 'FedaPay', 'Tailwind CSS'],
     liveUrl: 'https://tatlight.pythonanywhere.com',
     codeUrl: 'https://github.com/Ars98-dji/tatlight',
-    demoLogin: {
-      email: 'client@demo.tatlight.app',
-      password: 'demo2026',
-      note: { fr: 'Compte client. Un compte admin en lecture seule est aussi proposé sur la page de connexion.', en: 'Customer account. A read-only admin account is also offered on the login page.' },
-    },
     cover: { src: '/projects/tatlight-home.webp', alt: { fr: 'Page d’accueil de TatLight', en: 'TatLight home page' } },
     highlights: {
       fr: ['Paiement MTN MoMo, Moov Money, Celtiis et carte', 'Fichiers payants protégés, réservés aux acheteurs', 'Programme de fidélité à paliers'],
@@ -286,12 +270,12 @@ export const projects: Project[] = [
       fr: [
         'Les fichiers payants sont stockés hors du dossier public : ils ne sont remis qu’à un compte connecté qui a payé la commande.',
         'La boutique et l’API sont servies par Django à la même adresse, ce qui simplifie l’hébergement et supprime toute configuration entre domaines.',
-        'Les comptes de démo sont protégés (pas de changement d’e-mail ni de mot de passe) et se remettent à zéro tout seuls chaque jour.',
+        'Aucun compte public : l’administration est à une adresse privée, un compte est bloqué 15 minutes après 5 mots de passe faux, et l’inscription se valide par un e-mail envoyé via Brevo.',
       ],
       en: [
         'Paid files are stored outside the public folder: they are only handed to a signed-in account that paid for the order.',
         'The store and the API are served by Django from the same address, which keeps hosting simple and removes any cross-domain setup.',
-        'Demo accounts are protected (no e-mail or password change) and reset themselves every day.',
+        'No public accounts: the admin lives at a private address, an account locks for 15 minutes after 5 wrong passwords, and sign-up is confirmed by an e-mail sent through Brevo.',
       ],
     },
     figures: [
